@@ -1,4 +1,4 @@
-; DocConvert.iss -- Inno Setup script for DocConvertSetup.exe (v1.3.2)
+; DocConvert.iss -- Inno Setup script for DocConvertSetup.exe (v1.3.3)
 ; Replaces the IExpress package. IExpress extracted to %TEMP% and ran
 ; setup.cmd -> powershell -ExecutionPolicy Bypass, the same chain malware
 ; droppers use, and antivirus flagged it. This installer runs no scripts:
@@ -6,7 +6,7 @@
 ; ImageMagick is not on the PATH, it downloads it (dvlce-deps.iss).
 ; Build: build.cmd (needs Inno Setup 6, ISCC.exe).
 
-#define AppVersion "1.3.2"
+#define AppVersion "1.3.3"
 #define AppGuid "6F1C2B7E-4D3A-4E8B-9C1F-2A7D5E0B3C91"
 #define NeedMagick
 

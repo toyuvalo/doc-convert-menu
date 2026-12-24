@@ -1,4 +1,4 @@
-// DocConvertLauncher.cs -- DocConvert.exe, the right-click entry point (v1.3.1)
+// DocConvertLauncher.cs -- DocConvert.exe, the right-click entry point (v1.3.3)
 // Replaces launcher.vbs. A wscript-run VBScript that starts a hidden PowerShell
 // window is a classic malware chain, and antivirus flagged the installer for it.
 // VBScript is also being removed from Windows. Same logic as the VBS:
@@ -22,8 +22,8 @@ using System.Threading;
 [assembly: AssemblyProduct("Doc Convert Menu")]
 [assembly: AssemblyCompany("DVLCE")]
 [assembly: AssemblyCopyright("MIT with Commons Clause")]
-[assembly: AssemblyVersion("1.3.2.0")]
-[assembly: AssemblyFileVersion("1.3.2.0")]
+[assembly: AssemblyVersion("1.3.3.0")]
+[assembly: AssemblyFileVersion("1.3.3.0")]
 
 static class DocConvertLauncher
 {
@@ -58,7 +58,7 @@ static class DocConvertLauncher
 
         if (files.Count == 0) return 0;
 
-        string listFile = Path.Combine(tempDir, "doc_convert_batch.txt");
+        string listFile = MakeListFilePath(tempDir);
         File.WriteAllLines(listFile, files.ToArray(), new UTF8Encoding(true));
 
         string script = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "doc-convert.ps1");
@@ -70,6 +70,13 @@ static class DocConvertLauncher
         psi.CreateNoWindow = true;
         Process.Start(psi);
         return 0;
+    }
+
+    internal static string MakeListFilePath(string tempDir)
+    {
+        // A unique list file per batch, so a second right-click cannot overwrite
+        // a list the script has not read yet.
+        return Path.Combine(tempDir, "doc_convert_" + Guid.NewGuid().ToString("N") + ".txt");
     }
 
     static void CollectFromExplorer(string rightClicked, List<string> files, HashSet<string> seen)

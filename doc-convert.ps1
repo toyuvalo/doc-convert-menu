@@ -1,5 +1,5 @@
 # doc-convert.ps1 -- Image & Document converter with progress UI
-# v1.3.2
+# v1.3.3
 # 2026-10-15 -- started by DocConvert.exe (compiled launcher) instead of launcher.vbs;
 #   antivirus flagged the old wscript -> hidden PowerShell chain as a trojan.
 # 2026-07-25 -- file names with a smart quote / accent are no longer skipped:
@@ -14,6 +14,8 @@ param(
 
 Add-Type -AssemblyName System.Windows.Forms
 Add-Type -AssemblyName System.Drawing
+
+$scriptVersion = "1.3.3"
 
 # ======================================
 #  TOOL DETECTION
@@ -157,7 +159,7 @@ if ($sections.Count -eq 0) {
 # ======================================
 
 $pickerForm = New-Object System.Windows.Forms.Form
-$pickerForm.Text = "Doc Convert"
+$pickerForm.Text = "Doc Convert v$scriptVersion"
 $pickerForm.StartPosition = "CenterScreen"
 $pickerForm.FormBorderStyle = "FixedSingle"
 $pickerForm.MaximizeBox = $false
@@ -333,7 +335,7 @@ $formatLabel = switch ($chosenFormat) {
 # ======================================
 
 $form = New-Object System.Windows.Forms.Form
-$form.Text = "Doc Convert"
+$form.Text = "Doc Convert v$scriptVersion"
 $form.Size = New-Object System.Drawing.Size(570, 430)
 $form.StartPosition = "CenterScreen"
 $form.FormBorderStyle = "FixedSingle"

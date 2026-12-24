@@ -1,4 +1,4 @@
-# install.ps1 -- Register Doc Convert context menu + auto-install Python dependencies
+﻿# install.ps1 -- Register Doc Convert context menu + auto-install Python dependencies
 # Run: powershell -ExecutionPolicy Bypass -File install.ps1
 
 $launcherPath = Join-Path $PSScriptRoot "build\DocConvert.exe"
@@ -19,6 +19,8 @@ if (-not (Test-Path $launcherPath)) {
         exit 1
     }
 }
+# The launcher starts the script from its own folder.
+Copy-Item -LiteralPath $scriptPath -Destination (Split-Path -Parent $launcherPath) -Force
 
 Write-Host "Doc Convert -- Installer" -ForegroundColor Cyan
 Write-Host "========================" -ForegroundColor Cyan

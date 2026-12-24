@@ -13,3 +13,4 @@ doc_convert_embed_*.py
 
 # Launcher build output
 build/
+scratch/
